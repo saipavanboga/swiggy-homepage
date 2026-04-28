@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiggy Clone</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f8f8f8;
+}
+
+/* Navbar */
+nav{
+    background:#fc8019;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.logo i{
+    margin-right:8px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+}
+
+nav ul li a:hover{
+    color:#222;
+}
+
+/* Hero */
+.hero{
+    background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') no-repeat center/cover;
+    height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-box{
+    background:rgba(0,0,0,0.55);
+    padding:35px;
+    border-radius:15px;
+    color:white;
+}
+
+.hero-box h1{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.hero-box p{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.hero-box input{
+    width:280px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+}
+
+.hero-box button{
+    padding:12px 20px;
+    background:#fc8019;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.hero-box button:hover{
+    background:#e46f10;
+}
+
+/* Sections */
+section{
+    padding:50px 40px;
+}
+
+.title{
+    text-align:center;
+    font-size:34px;
+    margin-bottom:30px;
+    color:#333;
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card i{
+    font-size:45px;
+    color:#fc8019;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+/* Restaurants */
+.restaurants{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.restaurant{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.restaurant:hover{
+    transform:scale(1.03);
+}
+
+.restaurant img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.restaurant-content{
+    padding:18px;
+}
+
+.restaurant-content h3{
+    margin-bottom:10px;
+}
+
+.restaurant-content p{
+    color:#666;
+    margin-bottom:8px;
+}
+
+.restaurant-content button{
+    width:100%;
+    padding:10px;
+    background:#fc8019;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* Offers */
+.offers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.offer{
+    background:#fc8019;
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+footer{
+    background:#222;
+    color:white;
+    padding:35px;
+    text-align:center;
+}
+
+footer a{
+    color:#fc8019;
+    margin:0 10px;
+    text-decoration:none;
+}
+
+footer i{
+    margin:10px;
+    font-size:22px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    nav{
+        padding:15px 20px;
+    }
+
+    .hero-box h1{
+        font-size:32px;
+    }
+
+    .hero-box input{
+        width:100%;
+        margin-bottom:10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+<div class="logo"><i class="fa-solid fa-utensils"></i>Swiggy</div>
+
+<ul>
+<li><a href="https://www.swiggy.com/">Home</a></li>
+<li><a href="https://www.swiggy.com/instamart">Instamart</a></li>
+<li><a href="https://www.swiggy.com/city/hyderabad">Dineout</a></li>
+<li><a href="https://www.swiggy.com/city/hyderabad/order-online">Order Food</a></li>
+<li><a href="https://www.swiggy.com/city/hyderabad/order-online">Restaurants</a></li>
+<li><a href="https://www.swiggy.com/food-offer-near-me">Offers</a></li>
+<li><a href="https://www.swiggy.com/checkout">Cart</a></li>
+<li><a href="https://www.swiggy.com/auth">Login</a></li>
+</ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+<div class="hero-box">
+<h1>Order Food, Groceries & Dineout</h1>
+<p>Fast delivery at your doorstep</p>
+<input type="text" placeholder="Enter your location">
+<button>Order Now</button>
+</div>
+</section>
+
+<!-- Services -->
+<section>
+<h2 class="title">Our Services</h2>
+
+<div class="cards">
+
+<div class="card">
+<i class="fa-solid fa-basket-shopping"></i>
+<h3>Instamart</h3>
+<p>Groceries delivered in minutes.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-chair"></i>
+<h3>Dineout</h3>
+<p>Book tables at top restaurants.</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-burger"></i>
+<h3>Food Order</h3>
+<p>Fresh food from nearby restaurants.</p>
+</div>
+
+</div>
+</section>
+
+<!-- Restaurants -->
+<section>
+<h2 class="title">Popular Restaurants</h2>
+
+<div class="restaurants">
+
+<div class="restaurant">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+<div class="restaurant-content">
+<h3>Pizza Hub</h3>
+<p>Italian, Pizza</p>
+<p>⭐ 4.5 | 30 mins</p>
+<button>Order</button>
+</div>
+</div>
+
+<div class="restaurant">
+<img src="C:\Users\saipa\OneDrive\Desktop\New folder\burger.png">
+<div class="restaurant-content">
+<h3>Burger King</h3>
+<p>Fast Food</p>
+<p>⭐ 4.3 | 25 mins</p>
+<button>Order</button>
+</div>
+</div>
+
+<div class="restaurant">
+<img src="C:\Users\saipa\OneDrive\Desktop\New folder\biryani.jpg">
+<div class="restaurant-content">
+<h3>Biryani Palace</h3>
+<p>Indian</p>
+<p>⭐ 4.7 | 35 mins</p>
+<button>Order</button>
+</div>
+</div>
+
+<div class="restaurant">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c">
+<div class="restaurant-content">
+<h3>Healthy Bowl</h3>
+<p>Salads</p>
+<p>⭐ 4.6 | 20 mins</p>
+<button>Order</button>
+</div>
+</div>
+
+<div class="restaurant">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<div class="restaurant-content">
+<h3>Cheese Burger</h3>
+<p>Burgers</p>
+<p>⭐ 4.4 | 28 mins</p>
+<button>Order</button>
+</div>
+</div>
+
+<div class="restaurant">
+<img src="https://images.unsplash.com/photo-1506084868230-bb9d95c24759">
+<div class="restaurant-content">
+<h3>South Spice</h3>
+<p>South Indian</p>
+<p>⭐ 4.8 | 22 mins</p>
+<button>Order</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- Offers -->
+<section>
+<h2 class="title">Best Offers</h2>
+
+<div class="offers">
+<div class="offer">50% OFF on First Order</div>
+<div class="offer">Free Delivery Above ₹199</div>
+<div class="offer">Flat ₹100 OFF on Dineout</div>
+</div>
+</section>
+
+<!-- Footer -->
+<!-- Footer Start -->
+<footer class="footer">
+
+<style>
+.footer{
+    background:#f1f1f6;
+    padding:60px 80px 30px;
+    font-family:Arial, sans-serif;
+    color:#222;
+}
+
+.footer-top{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;
+    gap:40px;
+}
+
+.footer-logo h1{
+    color:#fc8019;
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.footer-logo p{
+    font-size:22px;
+    color:#555;
+}
+
+.footer-column h3{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.footer-column a{
+    display:block;
+    text-decoration:none;
+    color:#555;
+    margin-bottom:16px;
+    font-size:22px;
+}
+
+.footer-column a:hover{
+    color:#fc8019;
+}
+
+.city-btn{
+    padding:12px 18px;
+    font-size:20px;
+    border:1px solid #bbb;
+    border-radius:10px;
+    background:white;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.social-icons{
+    margin-top:15px;
+}
+
+.social-icons a{
+    color:#333;
+    font-size:28px;
+    margin-right:15px;
+    text-decoration:none;
+}
+
+.footer-line{
+    margin:45px 0;
+    border-top:1px solid #aaa;
+}
+
+.footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.footer-bottom h2{
+    font-size:32px;
+}
+
+.store-buttons img{
+    width:220px;
+    margin-left:15px;
+    border-radius:10px;
+}
+
+@media(max-width:1200px){
+.footer-top{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:700px){
+.footer{
+padding:40px 20px;
+}
+
+.footer-top{
+grid-template-columns:1fr;
+}
+
+.footer-bottom{
+flex-direction:column;
+gap:20px;
+text-align:center;
+}
+
+.store-buttons img{
+margin:auto;
+width:180px;
+}
+}
+</style>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="footer-top">
+
+<div class="footer-logo">
+    <h1>Swiggy</h1>
+    <p>© 2025 Swiggy Limited</p>
+</div>
+
+<div class="footer-column">
+    <h3>Company</h3>
+    <a href="#">About Us</a>
+    <a href="#">Swiggy Corporate</a>
+    <a href="#">Careers</a>
+    <a href="#">Team</a>
+    <a href="#">Swiggy One</a>
+    <a href="#">Instamart</a>
+    <a href="#">Dineout</a>
+</div>
+
+<div class="footer-column">
+    <h3>Contact us</h3>
+    <a href="#">Help & Support</a>
+    <a href="#">Partner With Us</a>
+    <a href="#">Ride With Us</a>
+
+    <h3 style="margin-top:25px;">Legal</h3>
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Cookie Policy</a>
+    <a href="#">Privacy Policy</a>
+</div>
+
+<div class="footer-column">
+    <h3>Available in:</h3>
+    <a href="#">Bangalore</a>
+    <a href="#">Gurgaon</a>
+    <a href="#">Hyderabad</a>
+    <a href="#">Delhi</a>
+    <a href="#">Mumbai</a>
+    <a href="#">Pune</a>
+
+    <button class="city-btn">685 cities ▼</button>
+</div>
+
+<div class="footer-column">
+    <h3>Life at Swiggy</h3>
+    <a href="#">Explore With Swiggy</a>
+    <a href="#">Swiggy News</a>
+    <a href="#">Snackables</a>
+
+    <h3 style="margin-top:25px;">Social Links</h3>
+
+    <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    </div>
+</div>
+
+</div>
+
+<div class="footer-line"></div>
+
+<div class="footer-bottom">
+    <h2>For better experience, download the Swiggy app now</h2>
+
+    <div class="store-buttons">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg">
+</footer>
+<!-- Footer End -->
+
+<p>© 2026 Swiggy Clone</p>
+</footer>
+
+</body>
+</html>
